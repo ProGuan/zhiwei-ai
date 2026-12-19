@@ -1,0 +1,13 @@
+# 本机运行产物
+.venv/
+__pycache__/
+*.pyc
+work/logs/
+work/zhiwei.db
+work/corpus/user_corpus.jsonl
+work/corpus/settings.json
+work/checkpoints/
+data/user_*.jsonl
+# 训练产物与用户数据不进仓库：克隆后用安装器自建环境，训练页一键重训
+.DS_Store
+Thumbs.db

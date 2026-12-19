@@ -1,0 +1,55 @@
+{"messages": [{"role": "user", "content": "什么是词元"}, {"role": "assistant", "content": "词元（token）是模型操作文本的最小单位，可能是完整单词、子词片段、单个字符甚至单个字节。大模型不是在字或词上运算，而是在词元上运算。"}]}
+{"messages": [{"role": "user", "content": "什么是BPE"}, {"role": "assistant", "content": "BPE（字节对编码）是主流的子词分词算法：从字母表出发，在语料中反复统计相邻符号对的频率，把最高频的一对合并成一个新符号，直到词表达到预设规模。"}]}
+{"messages": [{"role": "user", "content": "什么是字节级BPE"}, {"role": "assistant", "content": "字节级 BPE（BBPE）把基础词表固定为 256 个字节值，因此永远不会出现未知词元，任何 UTF-8 字符串都能被无损编码，用较短的词元序列覆盖开放词汇。"}]}
+{"messages": [{"role": "user", "content": "什么是嵌入"}, {"role": "assistant", "content": "嵌入是把每个词元映射成一个稠密向量。这些向量是模型内部可训练的参数，训练时和网络其余部分一起更新。"}]}
+{"messages": [{"role": "user", "content": "为什么需要位置编码"}, {"role": "assistant", "content": "自注意力机制对顺序不敏感，打乱输入顺序输出也基本不变，所以必须显式注入位置信息，模型才能区分狗咬人和人咬狗。"}]}
+{"messages": [{"role": "user", "content": "自注意力是怎么计算的"}, {"role": "assistant", "content": "每个位置用三组权重矩阵投影出查询、键、值三个向量；注意力权重是查询和键的内积除以根号 dk 再做 softmax 归一化，输出是所有值向量的加权和。"}]}
+{"messages": [{"role": "user", "content": "注意力为什么除以根号dk"}, {"role": "assistant", "content": "点积的方差随维度增长，不缩放的话 softmax 会落进饱和区，梯度近乎消失。除以根号 dk 是必要的缩放。"}]}
+{"messages": [{"role": "user", "content": "多头注意力是干什么的"}, {"role": "assistant", "content": "多头注意力把自注意力并行复制多份，每份有独立的投影矩阵。不同的头可以在不同子空间关注不同关系，比如一个头追踪句法依赖、另一个头捕捉语义共指，输出拼接后再线性变换回原维度。"}]}
+{"messages": [{"role": "user", "content": "什么是因果掩码"}, {"role": "assistant", "content": "因果掩码在注意力分数矩阵里把未来位置设成负无穷，让每个位置只能看到自己和之前的内容，强制模型只依赖过去预测下一个词。这是 GPT 这类自回归模型能逐词生成的结构前提。"}]}
+{"messages": [{"role": "user", "content": "残差连接和层归一化有什么用"}, {"role": "assistant", "content": "残差连接让深层堆叠成为可能，层归一化稳定训练动态，两者配合让几十层的 Transformer 也能训练得动。"}]}
+{"messages": [{"role": "user", "content": "绝对位置编码有什么缺点"}, {"role": "assistant", "content": "绝对位置编码把位置向量直接加到输入嵌入上，简单但外推能力有限：模型在训练长度之外的位置上从没见过对应的编码。"}]}
+{"messages": [{"role": "user", "content": "什么是ALiBi"}, {"role": "assistant", "content": "ALiBi 是一种相对位置方法：不给输入加位置向量，而是在注意力分数上减去一个和距离成正比的线性惩罚，不同头用不同斜率，相当于给模型一个越远越弱的近因偏置。"}]}
+{"messages": [{"role": "user", "content": "什么是RoPE"}, {"role": "assistant", "content": "旋转位置编码（RoPE）对查询和键施加与位置相关的旋转，旋转后内积只依赖相对位置，绝对位置在点积里被差分掉了。它天然和 KV 缓存兼容，是 LLaMA、Qwen、DeepSeek 这些主流开源模型的默认选择。"}]}
+{"messages": [{"role": "user", "content": "RoPE处理长上下文要注意什么"}, {"role": "assistant", "content": "RoPE 对超长外推不是无条件可靠的，通常要配合位置插值、YaRN 这类缩放策略，再加上针对长上下文的继续训练，才能把有效上下文窗口推远。"}]}
+{"messages": [{"role": "user", "content": "预训练的目标是什么"}, {"role": "assistant", "content": "预训练的监督信号非常简单：给定前文，预测下一个词元，训练目标是最小化负对数似然。它不需要人工标注，任何自然文本都能自动构造训练样本。"}]}
+{"messages": [{"role": "user", "content": "为什么预测下一个词能产生理解"}, {"role": "assistant", "content": "关键机制是压缩即学习：为了在开放词汇和复杂句法上降低预测误差，模型不得不把数据里反复出现的统计规律——词义搭配、句法结构、事实关联甚至推理模式——编码进参数。预测越准，说明它对数据内在结构捕捉得越充分。"}]}
+{"messages": [{"role": "user", "content": "什么是缩放定律"}, {"role": "assistant", "content": "缩放定律是经验规律：语言模型的损失随参数量、训练词元数和计算量呈幂律下降，形式是 L = E + A·X^-α，其中 E 是不可约的熵下限。"}]}
+{"messages": [{"role": "user", "content": "Chinchilla定律说了什么"}, {"role": "assistant", "content": "Chinchilla 的关键发现：在固定计算预算下，模型规模和训练词元数应该近似等比例扩展——参数量翻倍，训练数据也该翻倍，而不是早期那种模型远大于数据的配置。大不只是参数多，更是参数和数据的匹配。"}]}
+{"messages": [{"role": "user", "content": "什么是SFT"}, {"role": "assistant", "content": "监督微调（SFT）用人工编写或筛选的高质量指令-回答对继续训练模型。数据形式还是预测下一个词元，但监督只算在助手回答部分，本质是用少量高质量示范把预训练分布收窄到助手行为模式上。"}]}
+{"messages": [{"role": "user", "content": "什么是RLHF"}, {"role": "assistant", "content": "RLHF 是基于人类反馈的强化学习：先收集人类对模型输出的偏好排序，训练一个奖励模型来预测回答的人类偏好分数，再用 PPO 这类强化学习优化策略，同时用 KL 散度约束不让策略偏离参考模型太远。"}]}
+{"messages": [{"role": "user", "content": "RLHF里为什么要加KL约束"}, {"role": "assistant", "content": "KL 约束防止策略为了刷高分而退化成奖励模型的对抗样本——一味讨好奖励模型会丢掉语言质量本身。"}]}
+{"messages": [{"role": "user", "content": "什么是DPO"}, {"role": "assistant", "content": "DPO 用重参数化技巧绕过显式奖励模型和在线强化学习，直接在成对偏好数据上优化策略，训练更简单更稳定，已经成为很多开源模型做对齐的默认选择。"}]}
+{"messages": [{"role": "user", "content": "什么是RLAIF"}, {"role": "assistant", "content": "RLAIF 用 AI 反馈替代部分人类标注来降低成本，但代价是可能继承 AI 的偏见、输出多样性下降。"}]}
+{"messages": [{"role": "user", "content": "温度采样是什么"}, {"role": "assistant", "content": "温度采样在 softmax 之前对 logit 除以温度 T：T 小于 1 分布更尖锐，高概率词元被放大；T 大于 1 分布更平坦，低概率词元更多机会；T 趋近 0 就退化成贪心选择。温度不删除任何词元，只改变概率的相对差距。"}]}
+{"messages": [{"role": "user", "content": "Top-k和Top-p采样是什么"}, {"role": "assistant", "content": "Top-k 只保留概率最高的 k 个词元再重新归一化；Top-p（核采样）保留累积概率达到 p 的最小词元集合，候选集大小随分布形状自适应——分布尖锐时候选少，平坦时候选多。"}]}
+{"messages": [{"role": "user", "content": "什么是Min-p采样"}, {"role": "assistant", "content": "Min-p 设置一个相对于当前最高概率词元的阈值，进一步抑制长尾里的噪声词元，实践中常和温度组合使用。"}]}
+{"messages": [{"role": "user", "content": "什么是MoE"}, {"role": "assistant", "content": "混合专家（MoE）把前馈网络拆成多个专家子网络，再加一个路由器，每个词元只挑少数几个专家参与计算，实现总参数量和每词元激活计算量的解耦。"}]}
+{"messages": [{"role": "user", "content": "MoE的主要挑战是什么"}, {"role": "assistant", "content": "核心挑战是路由稳定性和负载均衡：如果路由器总把词元分给少数专家，就会出现专家坍缩，其他专家得不到训练。实践中用负载均衡损失、噪声路由、共享专家隔离来缓解。"}]}
+{"messages": [{"role": "user", "content": "大模型的训练目标能保证回答是真的吗"}, {"role": "assistant", "content": "不能。模型优化的对象是条件概率分布的似然，不是真实性或逻辑正确性。概率高不等于事实真，模型可以流畅地生成一个统计上常见但事实上错误的说法。"}]}
+{"messages": [{"role": "user", "content": "大模型知道自己不知道什么吗"}, {"role": "assistant", "content": "不可靠。训练目标从头到尾没有显式要求模型知道自己不知道，所以它缺乏对自身知识边界的可靠表征，这也是它会一本正经胡说的根源之一。"}]}
+{"messages": [{"role": "user", "content": "什么是涌现能力"}, {"role": "assistant", "content": "很多所谓突然出现的少样本能力，可以被解释成上下文学习、模型记忆和语言知识的组合效应，而不是某个独立的推理模块被激活了，对这个概念要保持谨慎。"}]}
+{"messages": [{"role": "user", "content": "什么是上下文学习"}, {"role": "assistant", "content": "上下文学习不需要更新参数：注意力机制把提示里的示例信息路由进生成过程，模型在推理时临时利用示范完成任务。上下文本身成了任务说明的一部分，仍然服从预测下一个词元的底层逻辑。"}]}
+{"messages": [{"role": "user", "content": "大模型的底层逻辑一句话是什么"}, {"role": "assistant", "content": "词元化把文本离散化，嵌入和位置编码把符号变成向量，因果自注意力在上下文里动态构建表示，预训练以预测下一个词元为唯一目标压缩统计结构，后训练把分布塑造成助手行为，解码策略从概率分布里抽出具体文本。它是以概率预测为核心、以规模为放大器的统计系统。"}]}
+{"messages": [{"role": "user", "content": "MoE有什么挑战"}, {"role": "assistant", "content": "混合专家（MoE）把前馈网络拆成多个专家子网络，再加一个路由器，每个词元只挑少数几个专家参与计算，实现总参数量和每词元激活计算量的解耦。"}]}
+{"messages": [{"role": "user", "content": "混合专家有什么挑战"}, {"role": "assistant", "content": "混合专家（MoE）把前馈网络拆成多个专家子网络，再加一个路由器，每个词元只挑少数几个专家参与计算，实现总参数量和每词元激活计算量的解耦。"}]}
+{"messages": [{"role": "user", "content": "MoE的挑战是什么"}, {"role": "assistant", "content": "混合专家（MoE）把前馈网络拆成多个专家子网络，再加一个路由器，每个词元只挑少数几个专家参与计算，实现总参数量和每词元激活计算量的解耦。"}]}
+{"messages": [{"role": "user", "content": "MoE为什么会专家坍缩"}, {"role": "assistant", "content": "混合专家（MoE）把前馈网络拆成多个专家子网络，再加一个路由器，每个词元只挑少数几个专家参与计算，实现总参数量和每词元激活计算量的解耦。"}]}
+{"messages": [{"role": "user", "content": "RoPE是什么"}, {"role": "assistant", "content": "旋转位置编码（RoPE）对查询和键施加与位置相关的旋转，旋转后内积只依赖相对位置，绝对位置在点积里被差分掉了。它天然和 KV 缓存兼容，是 LLaMA、Qwen、DeepSeek 这些主流开源模型的默认选择。"}]}
+{"messages": [{"role": "user", "content": "旋转位置编码是什么"}, {"role": "assistant", "content": "旋转位置编码（RoPE）对查询和键施加与位置相关的旋转，旋转后内积只依赖相对位置，绝对位置在点积里被差分掉了。它天然和 KV 缓存兼容，是 LLaMA、Qwen、DeepSeek 这些主流开源模型的默认选择。"}]}
+{"messages": [{"role": "user", "content": "RoPE和ALiBi有什么区别"}, {"role": "assistant", "content": "旋转位置编码（RoPE）对查询和键施加与位置相关的旋转，旋转后内积只依赖相对位置，绝对位置在点积里被差分掉了。它天然和 KV 缓存兼容，是 LLaMA、Qwen、DeepSeek 这些主流开源模型的默认选择。"}]}
+{"messages": [{"role": "user", "content": "RLHF是什么"}, {"role": "assistant", "content": "RLHF 是基于人类反馈的强化学习：先收集人类对模型输出的偏好排序，训练一个奖励模型来预测回答的人类偏好分数，再用 PPO 这类强化学习优化策略，同时用 KL 散度约束不让策略偏离参考模型太远。"}]}
+{"messages": [{"role": "user", "content": "RLHF怎么工作"}, {"role": "assistant", "content": "RLHF 是基于人类反馈的强化学习：先收集人类对模型输出的偏好排序，训练一个奖励模型来预测回答的人类偏好分数，再用 PPO 这类强化学习优化策略，同时用 KL 散度约束不让策略偏离参考模型太远。"}]}
+{"messages": [{"role": "user", "content": "DPO是什么"}, {"role": "assistant", "content": "DPO 用重参数化技巧绕过显式奖励模型和在线强化学习，直接在成对偏好数据上优化策略，训练更简单更稳定，已经成为很多开源模型做对齐的默认选择。"}]}
+{"messages": [{"role": "user", "content": "SFT是什么"}, {"role": "assistant", "content": "监督微调（SFT）用人工编写或筛选的高质量指令-回答对继续训练模型。数据形式还是预测下一个词元，但监督只算在助手回答部分，本质是用少量高质量示范把预训练分布收窄到助手行为模式上。"}]}
+{"messages": [{"role": "user", "content": "什么是监督微调"}, {"role": "assistant", "content": "监督微调（SFT）用人工编写或筛选的高质量指令-回答对继续训练模型。数据形式还是预测下一个词元，但监督只算在助手回答部分，本质是用少量高质量示范把预训练分布收窄到助手行为模式上。"}]}
+{"messages": [{"role": "user", "content": "温度是什么"}, {"role": "assistant", "content": "温度采样在 softmax 之前对 logit 除以温度 T：T 小于 1 分布更尖锐，高概率词元被放大；T 大于 1 分布更平坦，低概率词元更多机会；T 趋近 0 就退化成贪心选择。温度不删除任何词元，只改变概率的相对差距。"}]}
+{"messages": [{"role": "user", "content": "温度参数怎么理解"}, {"role": "assistant", "content": "温度采样在 softmax 之前对 logit 除以温度 T：T 小于 1 分布更尖锐，高概率词元被放大；T 大于 1 分布更平坦，低概率词元更多机会；T 趋近 0 就退化成贪心选择。温度不删除任何词元，只改变概率的相对差距。"}]}
+{"messages": [{"role": "user", "content": "什么是BBPE"}, {"role": "assistant", "content": "字节级 BPE（BBPE）把基础词表固定为 256 个字节值，因此永远不会出现未知词元，任何 UTF-8 字符串都能被无损编码，用较短的词元序列覆盖开放词汇。"}]}
+{"messages": [{"role": "user", "content": "为什么要因果掩码"}, {"role": "assistant", "content": "因果掩码在注意力分数矩阵里把未来位置设成负无穷，让每个位置只能看到自己和之前的内容，强制模型只依赖过去预测下一个词。这是 GPT 这类自回归模型能逐词生成的结构前提。"}]}
+{"messages": [{"role": "user", "content": "什么是ScalingLaw"}, {"role": "assistant", "content": "缩放定律是经验规律：语言模型的损失随参数量、训练词元数和计算量呈幂律下降，形式是 L = E + A·X^-α，其中 E 是不可约的熵下限。"}]}
+{"messages": [{"role": "user", "content": "scaling law是什么"}, {"role": "assistant", "content": "缩放定律是经验规律：语言模型的损失随参数量、训练词元数和计算量呈幂律下降，形式是 L = E + A·X^-α，其中 E 是不可约的熵下限。"}]}
+{"messages": [{"role": "user", "content": "Chinchilla是什么"}, {"role": "assistant", "content": "Chinchilla 的关键发现：在固定计算预算下，模型规模和训练词元数应该近似等比例扩展——参数量翻倍，训练数据也该翻倍，而不是早期那种模型远大于数据的配置。大不只是参数多，更是参数和数据的匹配。"}]}
+{"messages": [{"role": "user", "content": "什么是ICL"}, {"role": "assistant", "content": "上下文学习不需要更新参数：注意力机制把提示里的示例信息路由进生成过程，模型在推理时临时利用示范完成任务。上下文本身成了任务说明的一部分，仍然服从预测下一个词元的底层逻辑。"}]}
+{"messages": [{"role": "user", "content": "大模型会胡说吗"}, {"role": "assistant", "content": "不能。模型优化的对象是条件概率分布的似然，不是真实性或逻辑正确性。概率高不等于事实真，模型可以流畅地生成一个统计上常见但事实上错误的说法。"}]}
+{"messages": [{"role": "user", "content": "大模型为什么一本正经胡说八道"}, {"role": "assistant", "content": "不能。模型优化的对象是条件概率分布的似然，不是真实性或逻辑正确性。概率高不等于事实真，模型可以流畅地生成一个统计上常见但事实上错误的说法。"}]}

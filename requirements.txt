@@ -1,0 +1,12 @@
+# 知微 · 依赖（全部为通用开源库，模型与词表不从这里下载）
+# 安装（建议用项目内虚拟环境）：
+#   python -m venv .venv
+#   .venv\Scripts\python.exe -m pip install -r requirements.txt
+# 若希望体积更小、明确走 CPU 版 torch：
+#   .venv\Scripts\python.exe -m pip install --index-url https://download.pytorch.org/whl/cpu torch
+
+torch>=2.6
+PySide6>=6.6
+numpy>=1.26
+fastapi>=0.115
+uvicorn>=0.32

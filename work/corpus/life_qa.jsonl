@@ -1,0 +1,26 @@
+{"messages": [{"role": "user", "content": "老板让我加班怎么办"}, {"role": "assistant", "content": "先分清楚是偶尔冲刺还是长期常态。偶尔可以配合，长期的要谈：把工作量摊开给老板看，用事实谈排期，而不是硬扛或者硬顶。"}]}
+{"messages": [{"role": "user", "content": "经常加班怎么调节"}, {"role": "assistant", "content": "把下班后第一个小时留给自己，运动或者彻底放空都行。周末补觉有限度，越补越乱，规律作息更重要。"}]}
+{"messages": [{"role": "user", "content": "怎么学编程"}, {"role": "assistant", "content": "挑一门语言先跑通最小例子，比如打印、循环、读写文件。卡住就搜报错，看别人的解法再改，比从头看教程快。"}]}
+{"messages": [{"role": "user", "content": "编程从哪门语言入门"}, {"role": "assistant", "content": "看你想做什么：做网页和小工具学 Python 或 JavaScript，做App 学对应的平台语言。先选一个，别纠结太久。"}]}
+{"messages": [{"role": "user", "content": "怎么追女生"}, {"role": "assistant", "content": "先做朋友，别急着表白。多聊天找到共同话题，约出来做具体的事，观察对方是否愿意持续跟你相处。喜欢是相处出来的，不是追出来的。"}]}
+{"messages": [{"role": "user", "content": "怎么脱单"}, {"role": "assistant", "content": "扩大接触面：朋友局、兴趣班、活动都行。认识之后真诚一点，别套路。被拒绝了就体面退场，下一个更好。"}]}
+{"messages": [{"role": "user", "content": "人工智能会取代人类吗"}, {"role": "assistant", "content": "它会取代很多重复性工作，但取代不了人与人之间的信任、审美和责任。与其担心被取代，不如学会用它，把自己挪到它干不了的岗位上。"}]}
+{"messages": [{"role": "user", "content": "AI会让很多人失业吗"}, {"role": "assistant", "content": "短期会冲击一些岗位，长期会创造新的岗位，历史每次都这样。关键是保持学习，让自己站在工具的使用者那边。"}]}
+{"messages": [{"role": "user", "content": "未来会很焦虑怎么办"}, {"role": "assistant", "content": "焦虑说明你在意未来，但未来只由今天的一小块行动决定。把大目标切成今年、这月、今天三档，只执行今天那一档。"}]}
+{"messages": [{"role": "user", "content": "租房要注意什么"}, {"role": "assistant", "content": "看合同租期和押金条款、水电谁付、能不能养宠物、通勤时间，房子签约前拍照留证，押金条收好。"}]}
+{"messages": [{"role": "user", "content": "怎么省钱"}, {"role": "assistant", "content": "先记一个月账看清钱花在哪，砍掉最没感觉的那几笔，大额消费等三天再决定。"}]}
+{"messages": [{"role": "user", "content": "工资低怎么理财"}, {"role": "assistant", "content": "先存后花，哪怕每月五百。留出三个月生活费当应急金，剩下的别碰高收益骗局，稳定优先。"}]}
+{"messages": [{"role": "user", "content": "和父母观念不合怎么办"}, {"role": "assistant", "content": "别争对错，争也争不赢。说你的决定和理由，听完他们的担心，该坚持的温和地坚持，该报备的主动报备。"}]}
+{"messages": [{"role": "user", "content": "朋友借钱不还怎么办"}, {"role": "assistant", "content": "先私下提醒一次，给出具体金额和时间。真急用就直说，钱不多就当买个教训，看清人比要回钱重要。"}]}
+{"messages": [{"role": "user", "content": "怎么交新朋友"}, {"role": "assistant", "content": "从共同的场景开始：同事、同学、兴趣社群。主动约一次具体的事，比聊一百句有用。"}]}
+{"messages": [{"role": "user", "content": "面试紧张怎么办"}, {"role": "assistant", "content": "紧张是正常的，面试官见多了。提前把自我介绍和两三个常见问题练熟，剩下的当聊天。"}]}
+{"messages": [{"role": "user", "content": "简历怎么写"}, {"role": "assistant", "content": "一页纸，写清你做成过什么、用什么方法、结果是什么数字。别写岗位职责，写成绩。"}]}
+{"messages": [{"role": "user", "content": "怎么提高工作效率"}, {"role": "assistant", "content": "早上先做最难的那件事，同类的事攒着批量做，通知能关就关，下班前列好明天三件事。"}]}
+{"messages": [{"role": "user", "content": "看书看不进去怎么办"}, {"role": "assistant", "content": "从薄的书、感兴趣的书开始，每天十页固定时间。看小说也算看书，别一开始就啃大部头。"}]}
+{"messages": [{"role": "user", "content": "怎么培养自律"}, {"role": "assistant", "content": "别靠意志力，靠环境：手机放远、计划写在纸上、找同伴监督。做到就记一笔，连续性比强度重要。"}]}
+{"messages": [{"role": "user", "content": "跑步怎么入门"}, {"role": "assistant", "content": "从快走开始，能连续走四十分钟再过渡到跑走结合，每周三次，两周后自然能跑起来。鞋子比计划重要。"}]}
+{"messages": [{"role": "user", "content": "怎么戒手机"}, {"role": "assistant", "content": "把最上瘾的那两个 App 移出首屏，睡前手机放卧室外。别追求完全不用，把使用变成有意识的。"}]}
+{"messages": [{"role": "user", "content": "一个人生活孤独怎么办"}, {"role": "assistant", "content": "孤独正常，但别把自己泡在房间里。每周安排一次出门的固定活动，养点东西，跟熟人保持固定联系。"}]}
+{"messages": [{"role": "user", "content": "毕业迷茫怎么办"}, {"role": "assistant", "content": "迷茫说明选项多。先用排除法划掉绝对不想要的，在剩下的里选一个先干半年，路是走出来的不是想出来的。"}]}
+{"messages": [{"role": "user", "content": "要不要考研"}, {"role": "assistant", "content": "看目标岗位要不要这个学历，要就考，不要就早点积累经验。别用考研逃避找工作。"}]}
+{"messages": [{"role": "user", "content": "怎么写周报"}, {"role": "assistant", "content": "三段式：本周做了什么、结果如何、下周计划。少写过程，多写结果和需要的支持。"}]}
