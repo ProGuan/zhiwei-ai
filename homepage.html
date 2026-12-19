@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>知微 · 本地 AI 首页</title>
+<style>
+  :root{
+    --bg:#0b0e13; --panel:#12171d; --panel2:#1a212b; --border:#242d38;
+    --text:#e8ecf2; --muted:#8b98a8; --accent:#5b8cff; --accent2:#39d0b0;
+    --danger:#ff6b6b; --user:#22406e;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;font-family:"Microsoft YaHei UI","Segoe UI",sans-serif}
+  body{background:
+      radial-gradient(1200px 600px at 80% -10%, rgba(91,140,255,.14), transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, rgba(57,208,176,.10), transparent 60%),
+      var(--bg);
+    color:var(--text);min-height:100vh;padding:0 0 60px}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 28px}
+
+  header{display:flex;align-items:center;gap:16px;padding:34px 0 26px}
+  .logo{width:54px;height:54px;border-radius:14px;flex:none;
+    background:linear-gradient(135deg,var(--accent),#7c5bff);
+    display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;color:#fff;
+    box-shadow:0 6px 24px rgba(91,140,255,.35)}
+  h1{font-size:26px;letter-spacing:1px}
+  .sub{color:var(--muted);font-size:13px;margin-top:3px}
+  .badges{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+  .badge{background:var(--panel2);border:1px solid var(--border);border-radius:999px;
+    padding:5px 13px;font-size:12px;color:var(--muted)}
+  .badge.on{color:var(--accent2);border-color:rgba(57,208,176,.4)}
+
+  .hero{background:linear-gradient(135deg,#141b26,#101820);border:1px solid var(--border);
+    border-radius:18px;padding:26px 28px;margin-bottom:22px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;
+    background:radial-gradient(circle,rgba(91,140,255,.18),transparent 70%)}
+  .hero h2{font-size:19px;margin-bottom:10px}
+  .hero p{color:var(--muted);font-size:14px;line-height:1.8;max-width:640px}
+  .cta{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;border-radius:10px;padding:11px 22px;
+    font-size:14px;font-weight:600;cursor:pointer;border:none;text-decoration:none;color:#fff}
+  .btn.primary{background:var(--accent)}
+  .btn.primary:hover{background:#6f9bff}
+  .btn.ghost{background:transparent;border:1px solid var(--border);color:var(--text);font-weight:400}
+  .btn.ghost:hover{border-color:#3a4756;background:var(--panel2)}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:22px}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:20px}
+  .card h3{font-size:15px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--accent2);flex:none}
+  .card ul{list-style:none}
+  .card li{color:var(--muted);font-size:13px;line-height:1.9;padding-left:16px;position:relative}
+  .card li::before{content:"·";position:absolute;left:2px;color:var(--accent)}
+  .card code{background:#0d131a;border:1px solid var(--border);border-radius:5px;
+    padding:1px 7px;font-size:12px;color:var(--accent2)}
+
+  .steps{counter-reset:s}
+  .steps li{counter-increment:s;padding-left:34px;position:relative}
+  .steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:20px;height:20px;
+    border-radius:50%;background:var(--panel2);border:1px solid var(--border);
+    font-size:11px;color:var(--accent);display:flex;align-items:center;justify-content:center}
+
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th{color:var(--muted);text-align:left;font-weight:500;padding:8px 10px;border-bottom:1px solid var(--border)}
+  td{padding:9px 10px;border-bottom:1px solid rgba(36,45,56,.5);color:var(--text)}
+  tr:last-child td{border-bottom:none}
+
+  footer{margin-top:26px;color:var(--muted);font-size:12px;text-align:center;line-height:2}
+  .pill{display:inline-block;background:var(--panel2);border:1px solid var(--border);
+    border-radius:6px;padding:2px 9px;margin:0 3px;font-size:12px}
+  @media (max-width:820px){.grid{grid-template-columns:1fr}.badges{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="logo">知</div>
+    <div>
+      <h1>知微 <span style="color:var(--muted);font-size:14px;font-weight:400">ZhiWei AI 1.0</span></h1>
+      <div class="sub">本地训练 · 本地推理 · 零接口 —— 模型跑在你自己的电脑里</div>
+    </div>
+    <div class="badges">
+      <span class="badge on">● 离线可用</span>
+      <span class="badge">无网络请求</span>
+      <span class="badge">无服务端口</span>
+      <span class="badge">数据不出本机</span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h2>一个只属于你的 AI，从零训练、越聊越懂你</h2>
+    <p>知微是一个完全运行在本机的微型 GPT（自研 Transformer，1.8M 参数起步）。
+       它没有联网能力、不监听端口、不调用任何云端 API；词表、权重、聊天记录全部是本地文件。
+       你喂它语料，它就在你的 CPU 上一点点学会说话。</p>
+    <div class="cta">
+      <button class="btn primary" onclick="launchApp()">▶ 启动知微</button>
+      <button class="btn ghost" onclick="copyPath(this)">复制安装路径</button>
+      <button class="btn ghost" onclick="scrollTo('train')">查看训练指引</button>
+    </div>
+  </section>
+
+  <section class="grid">
+    <div class="card">
+      <h3><span class="dot"></span>快速上手</h3>
+      <ul class="steps">
+        <li>双击桌面「启动知微」快捷方式（或项目里的 <code>启动知微.bat</code>）</li>
+        <li>右侧「训练」页 → 点 <b style="color:var(--text)">开始训练</b>（small / 12 轮即可）</li>
+        <li>训练完自动载入，回左侧输入框直接聊天</li>
+        <li>点「把本对话加入语料」→ 再训练 → 它就记住了你</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>隐私与边界</h3>
+      <ul>
+        <li>代码零网络调用：无 socket / requests / http 服务</li>
+        <li>模型权重：<code>work\checkpoints\</code> 纯本地 .pt 文件</li>
+        <li>聊天记录：<code>work\zhiwei.db</code> 本地 SQLite</li>
+        <li>断网启动一切正常 —— 它本来就不需要网络</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="card" id="train" style="margin-bottom:16px">
+    <h3><span class="dot"></span>训练参数速查</h3>
+    <table>
+      <tr><th>尺寸</th><th>结构</th><th>参数量</th><th>纯 CPU 耗时（内置语料）</th><th>适用</th></tr>
+      <tr><td>nano</td><td>3层×3头×144维</td><td>~0.6M</td><td>几十秒</td><td>快速验证</td></tr>
+      <tr><td><b style="color:var(--accent)">small ✓</b></td><td>4层×4头×192维</td><td>~1.8M</td><td>约 1 分钟</td><td>日常使用</td></tr>
+      <tr><td>medium</td><td>6层×6头×256维</td><td>~9M</td><td>十几分钟</td><td>语料多时</td></tr>
+      <tr><td>large</td><td>8层×8头×320维</td><td>~20M</td><td>较久</td><td>16GB 内存慎选</td></tr>
+    </table>
+    <p style="color:var(--muted);font-size:12px;margin-top:12px;line-height:1.8">
+      提示：内置语料 211 组中文对话。想让它在某个话题上更擅长，把自己的问答写成
+      <code>.jsonl</code>（每行 <code>{"q":"…","a":"…"}</code>）导入训练页即可；聊天记录也可一键转语料。
+      回答不通顺就加轮数、加语料，或调大一档尺寸。</p>
+  </section>
+
+  <section class="grid">
+    <div class="card">
+      <h3><span class="dot"></span>常见问题</h3>
+      <ul>
+        <li>回答离谱？→ 语料外内容，小模型必会胡说，喂语料/调大尺寸</li>
+        <li>训练能停吗？→ 能，停止即保存断点，下次增量续训</li>
+        <li>换电脑？→ 整个目录拷走，重装依赖即可</li>
+        <li>有接口吗？→ 没有，也不打算有，这是设计前提</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>文件导航</h3>
+      <ul>
+        <li>内核代码：<code>core\</code>（分词/模型/训练/推理）</li>
+        <li>界面代码：<code>ui\</code>（PySide6 深色三栏）</li>
+        <li>内置语料：<code>data\seed_corpus.jsonl</code></li>
+        <li>评审记录：<code>docs\review-2.md</code></li>
+        <li>使用手册：<code>README.md</code></li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    知微 ZhiWei AI · 本地运行 <span class="pill">Python 3.14</span><span class="pill">PyTorch CPU</span><span class="pill">PySide6</span><span class="pill">SQLite</span><br>
+    本页面为本地文件，不加载任何远程资源。
+  </footer>
+</div>
+
+<script>
+  var APP = 'C:\\Users\\wangy\\Doubao\\chats\\2026-12-17\\new-chat\\zhiwei_ai';
+  function launchApp(){
+    // 浏览器沙箱不允许直接启动本地程序，给出引导
+    alert('浏览器出于安全限制不能直接启动本地程序。\n\n请双击桌面上的「启动知微」快捷方式，\n或到以下目录双击 启动知微.bat：\n\n' + APP);
+  }
+  function copyPath(btn){
+    navigator.clipboard.writeText(APP).then(function(){
+      btn.textContent = '✓ 已复制';
+      setTimeout(function(){ btn.textContent = '复制安装路径'; }, 1600);
+    }).catch(function(){
+      prompt('手动复制安装路径：', APP);
+    });
+  }
+  function scrollTo(id){
+    document.getElementById(id).scrollIntoView({behavior:'smooth'});
+  }
+</script>
+</body>
+</html>
